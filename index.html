@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mercedes Clone</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #000;
+      color: #fff;
+    }
+
+    header {
+      background-color: #111;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .btn-group button {
+      background: #222;
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      margin: 0.5rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-weight: bold;
+    }
+
+    .btn-group button:hover {
+      background: #555;
+    }
+
+    .section {
+      display: none;
+      background-image: url('mercedes-img/mercedes%20logoooo.jpg'); /* Replace with your correct path */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding-bottom: 3rem;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .video-section video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-content {
+      text-align: center;
+      padding: 2rem 1rem 1rem;
+    }
+
+    .hero-content h2 {
+      margin-bottom: 2rem;
+    }
+
+    .car-gallery {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 1rem 2rem;
+    }
+
+    .car-item {
+      position: relative;
+      width: 350px;
+    }
+
+    .car-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .caption {
+      position: absolute;
+      bottom: -50px;
+      left: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+    }
+
+    /* Feedback Section */
+    #feedbackBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 999;
+    }
+
+    #feedbackPopup {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      z-index: 999;
+      width: 300px;
+    }
+
+    #feedbackPopup textarea {
+      width: 100%;
+      height: 80px;
+      margin-bottom: 10px;
+    }
+
+    #feedbackPopup button {
+      padding: 6px 10px;
+      margin-right: 5px;
+    }
+
+    #storedFeedback {
+      padding: 2rem;
+      background: #111;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; position: relative;">
+    <img src="mercedes-img/3a05bf1444b4d648889f5146eab96e13.jpg" alt="Logo" style="height: 150px; position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);">
+  <div style="margin: 0 auto; text-align: center;">
+    <h1>Welcome To Mercedes </h1><br>
+    <h3>2025 LAUNCH IS HERE</h3>
+  </div>
+  </header>
+
+  <div class="btn-group">
+    <button onclick="showSection('amg')">AMG</button>
+    <button onclick="showSection('maybach')">Maybach</button>
+    <button onclick="showSection('mercedes')">Mercedes-Benz</button>
+  </div>
+
+  <!-- AMG Section -->
+  <div id="amg" class="section active">
+    <div class="video-section">
+      <video src="mercedes-img/videoplayback.mp4" autoplay muted loop playsinline></video>
+    </div>
+    <div class="hero-content">
+      <h2>Mercedes-AMG</h2>
+      <div class="car-gallery">
+        <div class="car-item">
+          <img src="mercedes-img/model%20comfort%20zone.jpeg" alt="AMG Car 1" />
+          <p class="caption"><b>AMG Speed</b><br>The Mercedes-Benz AMG G 63 has 1 Petrol Engine on offer.
+            <br> The Petrol engine is 3982 cc . It is available with <br>Automatic transmission.Power-packed thrill ride.</p>
+        </div>
+        <div class="car-item">
+          <img src="mercedes-img/ammg.jpg" alt="AMG Car 2" />
+          <p class="caption">Designed for performance & control <br> AMG E53 Cabriolet, a 4 seater Coupe & Convertible<br>
+             starts from of Rs. 1.30 Crore..</p>
+        </div>
+        <div class="car-item">
+          <img src="mercedes-img/latest%20release%20img2.jpeg" alt="AMG Car 3" />
+          <p class="caption"><b>OFF ROAD</b><br>AMG G 63 Grand Edition: <br>This is a more luxurious and exclusive variant<br>
+             offering enhanced features and styling. </p>
+        </div>
+        <div class="car-item">
+          <img src="mercedes-img/model%20G-class.webp" alt="AMG Car 4" />
+          <p class="caption"><b>AMG G-Class G 63</b><br> is the top model in the Mercedes-Benz AMG G-Class lineup<br>
+             price of AMG G-Class top model is Rs. 3.60 Crore.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Maybach Section -->
+  <div id="maybach" class="section">
+    <div class="video-section">
+      <video src="mercedes-img/maybach%20video.mp4" autoplay muted loop playsinline></video>
+    </div>
+    <div class="hero-content">
+      <h2>Mercedes-Maybach</h2>
+      <div class="car-gallery">
+        <div class="car-item">
+          <img src="mercedes-img/maybach1.jpeg" alt="Maybach Car 1" />
+          <p class="caption"><b>Maybach S-Class</b><br> 5 seater 12 cylinder car and has length of 5469 mm<br>
+             width of 2109 mm and a wheelbase of 3008 mm.</p>
+        </div>
+        <div class="car-item">
+          <img src="mercedes-img/maybach2.avif" alt="Maybach Car 2" />
+          <p class="caption"><b>Royal Comfort</b><br>Mercedes‑Maybach S‑Class a refuge that <br>
+            offers the brand's hallmark<br> experience of luxury.</p>
+        </div>
+        <div class="car-item">
+          <img src="mercedes-img/maybach3.avif" alt="Maybach Car 3" />
+          <p class="caption"><b>Mercedes-Benz Maybach</b><br> S-Class price starts at ₹ 2.77 Cr<br> top model price goes upto ₹ 3.48 Cr.<br>
+             Maybach S-Class is offered in 2 variants.</p>
+        </div>
+        <div class="car-item">
+          <img src="mercedes-img/maybach4.jpeg" alt="Maybach Car 4" />
+          <p class="caption"><b>Design Style</b><br>Mercedes-Maybach Sedan is as rare as it is impressive.<br>performance and technology features
+             as well as models<br>pricing, photos and more</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mercedes-Benz Section -->
+  <div id="mercedes" class="section">
+    <div class="video-section">
+      <video src="mercedes-img/benz%20video.mp4" autoplay muted loop playsinline></video>
+    </div>
+    <div class="hero-content">
+      <h2>Mercedes-Benz Luxury</h2>
+      <div class="car-gallery">
+        <div class="car-item">
+          <img src="mercedes-img/benz1.avif" alt="Mercedes Car 1" />
+          <p class="caption"><b>Timeless Class</b><br>Experience the world of Mercedes-Benz <br> exclusive insights,
+             benefits and special access.<br> Mercedes‑Benz Community.</p>
+        </div>
+        <div class="car-item">
+          <img src="mercedes-img/benz3.avif" alt="Mercedes Car 2" />
+          <p class="caption"><b>Intelligent Drive</b><br>made up of six interconnected systems <br>that are 
+            constantly monitoring <br> road to keep you safe</p>
+        </div>
+        <div class="car-item">
+          <img src="mercedes-img/benz2.avif" alt="Mercedes Car 3" />
+          <p class="caption"><b>Urban Icon</b><br>Mercedes-Benz C-Class Rs.66.25Lakh<br>Mercedes-Benz GLC Rs.76.80Lakh<br> 
+             Mercedes-Benz GLA Rs.50.80 Lakh.</p>
+        </div>
+        <div class="car-item">
+          <img src="mercedes-img/benz4.avif" alt="Mercedes Car 4" />
+          <p class="caption"><b>Innovation</b><br>Shaping change with innovative technologies<br>
+             solutions is is our mission <br>the future of mobility</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Section -->
+  <button id="feedbackBtn">Feedback</button>
+  <div id="feedbackPopup">
+    <textarea id="feedbackInput" placeholder="Write your feedback..."></textarea><br>
+    <button onclick="saveFeedback()">Submit</button>
+    <button onclick="document.getElementById('feedbackPopup').style.display='none'">Close</button>
+  </div>
+
+  <div id="storedFeedback"></div>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    document.getElementById('feedbackBtn').onclick = () => {
+      document.getElementById('feedbackPopup').style.display = 'block';
+    };
+
+    function saveFeedback() {
+      const feedback = document.getElementById('feedbackInput').value.trim();
+      if (feedback) {
+        let stored = localStorage.getItem('feedbackList') || '[]';
+        let feedbackList = JSON.parse(stored);
+        feedbackList.push(feedback);
+        localStorage.setItem('feedbackList', JSON.stringify(feedbackList));
+        document.getElementById('feedbackInput').value = '';
+        alert('Thanks for your feedback!');
+        loadFeedback();
+      }
+    }
+
+    function loadFeedback() {
+      let stored = localStorage.getItem('feedbackList') || '[]';
+      let feedbackList = JSON.parse(stored);
+      if (feedbackList.length) {
+        let html = '<div id="storedFeedback"><h3>User Feedback</h3><ul>';
+        feedbackList.forEach(fb => {
+          html += `<li>${fb}</li>`;
+        });
+        html += '</ul></div>';
+        document.getElementById('storedFeedback').innerHTML = html;
+      }
+    }
+
+    window.onload = loadFeedback;
+  </script>
+
+</body>
+</html>
